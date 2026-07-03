@@ -1,0 +1,65 @@
+{
+    "*longer-ray5": {
+        "machineLabel": "Longer Ray5",
+        "machineDescription": "Longer Ray5 (MKS DLC32 V2.1, ESP32). GRBL 1.1 fork that announces itself as 'SimpleLaser 1.1h'. Working area 400x365mm, max feed 6000mm/min, S range 0-1000 ($30). Enable '^X on connect': the board does not reset when the port opens, so the banner only appears after a soft reset. No probe pin in the stock firmware. Tool test power is set to 0 on purpose (safety) - raise it consciously if you want the laser test button to fire.",
+        "settings": {
+            "firmwareURL": "https://www.longer3d.com/products/longer-ray5-laser-engraver",
+            "machineWidth": 400,
+            "machineHeight": 365,
+            "machineBottomLeftX": 0,
+            "machineBottomLeftY": 0,
+            "machineFeedRange": {
+                "XY": {
+                    "min": 1,
+                    "max": 6000
+                },
+                "Z": {
+                    "min": 1,
+                    "max": 1000
+                },
+                "A": {
+                    "min": 1,
+                    "max": 6000
+                },
+                "S": {
+                    "min": 0,
+                    "max": 1000
+                }
+            },
+            "machineZEnabled": false,
+            "machineAEnabled": false,
+            "machineBlowerEnabled": false,
+            "gcodeStart": "G21         ; Set units to mm\r\nG90         ; Absolute positioning\r\nM5          ; Tool off\r\n",
+            "gcodeEnd": "M5          ; Switch tool off\r\nG0 X0 Y0    ; Back to origin\r\n",
+            "gcodeHoming": "$H",
+            "gcodeGenerator": "default",
+            "gcodeToolOn": "M4",
+            "gcodeToolOff": "M5",
+            "gcodeLaserIntensity": "S",
+            "gcodeLaserIntensitySeparateLine": false,
+            "gcodeSMinValue": 0,
+            "gcodeSMaxValue": 1000,
+            "gcodeCheckSizePower": 0,
+            "gcodeToolTestPower": 0,
+            "gcodeToolTestDuration": 1000,
+            "connectBaud": "115200",
+            "macros": {
+                "*Unlock": {
+                    "label": "Unlock ($X)",
+                    "gcode": "$X",
+                    "keybinding": "ctrl+f1"
+                },
+                "*GotoXY0": {
+                    "label": "Goto XY zero",
+                    "gcode": "G0 X0Y0",
+                    "keybinding": "ctrl+f2"
+                },
+                "*ToolOff": {
+                    "label": "LASER OFF",
+                    "gcode": "M5",
+                    "keybinding": "ctrl+f3"
+                }
+            }
+        }
+    }
+}
